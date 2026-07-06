@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Calor</Name>
+  <Repository>stormyordos/calor:latest</Repository>
+  <Registry>https://hub.docker.com/r/stormyordos/calor</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://your-support-page</Support>
+  <Overview>
+    Calor – Smart Calorie Counter. Track your daily food intake.
+  </Overview>
+  <Category>Productivity</Category>
+  <WebUI>http://[IP]:[PORT:8443]/</WebUI>
+
+  <!-- Environment variables for database configuration -->
+  <Config Name="DB Protocol" Target="PROTOCOL" Default="mysql" Mode="" Description="Database protocol (mysql, postgresql, etc.)" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database Name" Target="DATABASE" Default="calor" Mode="" Description="Name of the database" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database Host" Target="HOSTNAME" Default="localhost" Mode="" Description="Database server hostname or IP" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database Port" Target="PORT" Default="3306" Mode="" Description="Database server hostname or IP" Type="Variable" Display="always" Required="true" Mask="false"/>
+  
+  <Config Name="DB Admin Username" Target="ADMIN_USERNAME" Default="admin" Mode="" Description="Database user" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="DB Admin Password" Target="ADMIN_PASSWORD" Default="" Mode="" Description="Database password" Type="Variable" Display="always" Required="true" Mask="true"/>
+
+  <!-- Port mapping -->
+  <Config Name="Web UI Port" Target="443" Default="8443" Mode="tcp" Description="Port for the web interface" Type="Port" Display="always" Required="true" Mask="false"/>
+
+  <!-- Volume for persistent database (if the backend uses SQLite locally) -->
+  <!--<Config Name="Appdata" Target="/var/www/calor/data" Default="/mnt/user/appdata/calor" Mode="rw" Description="Persistent data folder" Type="Path" Display="always" Required="false" Mask="false"/> -->
+</Container>
